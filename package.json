@@ -9,13 +9,27 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "mmsImage.helloWorld",
-        "title": "Hello World"
+        "title": "MMS: Hello World"
+      },
+      {
+        "command": "mmsImage.analyzeImage",
+        "title": "MMS: 分析图像"
+      },
+      {
+        "command": "mmsImage.optimizeImage",
+        "title": "MMS: 优化图像"
+      },
+      {
+        "command": "mmsImage.generateMetadata",
+        "title": "MMS: 生成图像元数据"
       }
     ]
   },
