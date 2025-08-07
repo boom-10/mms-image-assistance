@@ -11,6 +11,14 @@ export function activate(context: vscode.ExtensionContext) {
   // This line of code will only be executed once when your extension is activated
   console.log('Congratulations, your extension "mmsImage" is now active!');
 
+  // Register a simple test command that should always be available
+  const testCommandDisposable = vscode.commands.registerCommand(
+    "mmsImage.test",
+    () => {
+      vscode.window.showInformationMessage("MMS 扩展测试命令已激活！");
+    }
+  );
+
   // Register the hello world command
   const helloWorldDisposable = vscode.commands.registerCommand(
     "mmsImage.helloWorld",
@@ -158,6 +166,7 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   // Add all disposables to the context
+  context.subscriptions.push(testCommandDisposable);
   context.subscriptions.push(helloWorldDisposable);
   context.subscriptions.push(analyzeImageDisposable);
   context.subscriptions.push(optimizeImageDisposable);

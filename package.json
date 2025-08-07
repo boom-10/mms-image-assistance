@@ -16,6 +16,10 @@
   "contributes": {
     "commands": [
       {
+        "command": "mmsImage.test",
+        "title": "MMS: 测试命令"
+      },
+      {
         "command": "mmsImage.helloWorld",
         "title": "MMS: Hello World"
       },
