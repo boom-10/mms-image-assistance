@@ -1,59 +1,48 @@
 {
   "name": "mmsImage",
   "displayName": "MMS Image Assistance",
-  "description": "",
-  "version": "0.0.1",
+  "description": "在VS Code中预览MMS图片，支持getUrl函数调用的图片悬停预览",
+  "version": "0.0.2",
+  "publisher": "JiangYe",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/boom-10/mms-image-assistance"
+  },
+  "keywords": [
+    "mms",
+    "image",
+    "preview",
+    "hover",
+    "typescript",
+    "javascript",
+    "vscode-extension"
+  ],
   "engines": {
-    "vscode": "^1.102.0"
+    "vscode": "^1.74.0"
   },
   "categories": [
     "Other"
   ],
   "activationEvents": [
-    "onStartupFinished"
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact"
   ],
   "main": "./out/extension.js",
-  "contributes": {
-    "commands": [
-      {
-        "command": "mmsImage.test",
-        "title": "MMS: 测试命令"
-      },
-      {
-        "command": "mmsImage.helloWorld",
-        "title": "MMS: Hello World"
-      },
-      {
-        "command": "mmsImage.analyzeImage",
-        "title": "MMS: 分析图像"
-      },
-      {
-        "command": "mmsImage.optimizeImage",
-        "title": "MMS: 优化图像"
-      },
-      {
-        "command": "mmsImage.generateMetadata",
-        "title": "MMS: 生成图像元数据"
-      }
-    ]
-  },
+  "contributes": {},
   "scripts": {
     "vscode:prepublish": "pnpm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "pretest": "pnpm run compile && pnpm run lint",
-    "lint": "eslint src",
-    "test": "vscode-test"
+    "package": "vsce package",
+    "publish": "vsce publish"
   },
   "devDependencies": {
-    "@types/vscode": "^1.102.0",
-    "@types/mocha": "^10.0.10",
+    "@types/vscode": "^1.74.0",
     "@types/node": "22.x",
-    "@typescript-eslint/eslint-plugin": "^8.39.0",
-    "@typescript-eslint/parser": "^8.39.0",
-    "eslint": "^9.32.0",
     "typescript": "^5.9.2",
-    "@vscode/test-cli": "^0.0.11",
-    "@vscode/test-electron": "^2.5.2"
+    "@vscode/vsce": "^2.0.0"
   }
 }

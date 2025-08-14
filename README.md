@@ -1,97 +1,110 @@
 # MMS Image Assistance
 
-一个专为 MMS（多媒体消息服务）图像处理设计的 VS Code 扩展。
+一个 VS Code 扩展，用于在 TypeScript/JavaScript 文件中预览 MMS 图片，支持 `getUrl({ id: '...' })` 函数调用的图片悬停预览。
 
 ## 功能特性
 
-### 🖼️ 图像分析
-- 分析当前打开的图像文件
-- 显示文件大小、类型和路径信息
-- 支持多种图像格式：JPG、PNG、GIF、BMP、WebP、SVG
+- 🖼️ **图片悬停预览**：在代码中悬停 `getUrl({ id: '...' })` 调用时显示图片预览
+- 🔍 **多文件类型支持**：支持 TypeScript、JavaScript、TSX、JSX 文件
+- 📱 **MMS 图片服务**：自动从 MMS 图片服务获取图片
+- 🎯 **智能识别**：使用正则表达式精确匹配 getUrl 函数调用
+- 💻 **开发友好**：提供详细的 ID 信息和原图链接
 
-### ⚡ 图像优化建议
-- 提供针对性的图像优化建议
-- 根据图像类型推荐最佳格式
-- 包含现代图像格式建议（WebP、AVIF）
+## 安装方法
 
-### 📝 元数据生成
-- 自动生成图像 HTML 元数据模板
-- 包含最佳实践属性（alt、loading、decoding）
-- 支持响应式图像配置
+### 从 VS Code Marketplace 安装（推荐）
+
+1. 在 VS Code 中按 `Ctrl+Shift+X`（Windows/Linux）或 `Cmd+Shift+X`（macOS）打开扩展面板
+2. 搜索 "MMS Image Assistance"
+3. 点击安装
+
+### 手动安装
+
+1. 下载 `.vsix` 文件
+2. 在 VS Code 中按 `Ctrl+Shift+P`（Windows/Linux）或 `Cmd+Shift+P`（macOS）
+3. 输入 "Extensions: Install from VSIX..."
+4. 选择下载的文件
 
 ## 使用方法
 
-### 1. 启动扩展
-在 VS Code 中按 `Ctrl+Shift+P`（Windows/Linux）或 `Cmd+Shift+P`（macOS），然后输入以下命令：
+### 基本使用
 
-### 2. 可用命令
+在支持的文件类型中，当您将鼠标悬停在包含 `getUrl({ id: '...' })` 的代码行上时，扩展会自动显示图片预览：
 
-#### MMS: Hello World
-- **命令**: `mmsImage.helloWorld`
-- **描述**: 显示欢迎消息
+```typescript
+// 悬停在这一行上会显示图片预览
+const imageUrl = getUrl({ id: "abc123" });
 
-#### MMS: 分析图像
-- **命令**: `mmsImage.analyzeImage`
-- **描述**: 分析当前打开的图像文件
-- **要求**: 必须先打开一个图像文件
-
-#### MMS: 优化图像
-- **命令**: `mmsImage.optimizeImage`
-- **描述**: 提供图像优化建议
-- **要求**: 必须先打开一个图像文件
-
-#### MMS: 生成图像元数据
-- **命令**: `mmsImage.generateMetadata`
-- **描述**: 生成图像的 HTML 元数据模板
-- **要求**: 必须先打开一个图像文件
-
-## 支持的图像格式
-
-- **JPG/JPEG**: 适合照片和复杂图像
-- **PNG**: 适合图标和需要透明度的图像
-- **GIF**: 适合简单动画
-- **BMP**: 位图格式
-- **WebP**: 现代高效格式
-- **SVG**: 矢量图像格式
-
-## 开发环境设置
-
-### 前提条件
-- Node.js 18.12 或更高版本
-- VS Code
-
-### 安装依赖
-```bash
-npm install
+// 也支持这种格式
+const url = getUrl({ id: "xyz789" });
 ```
 
-### 编译扩展
+### 支持的文件类型
+
+- `.ts` - TypeScript 文件
+- `.js` - JavaScript 文件
+- `.tsx` - TypeScript React 文件
+- `.jsx` - JavaScript React 文件
+
+### 预览内容
+
+悬停时会显示：
+
+- 🖼️ 图片预览
+- 📋 图片 ID 信息
+- 🔗 原图链接
+
+## 开发
+
+### 本地开发
+
 ```bash
-npm run compile
+# 克隆仓库
+git clone https://github.com/yourusername/mms-image-assistance.git
+cd mms-image-assistance
+
+# 安装依赖
+pnpm install
+
+# 编译
+pnpm run compile
+
+# 启动调试
+# 在 VS Code 中按 F5 启动调试会话
 ```
 
-### 在开发模式下运行
-1. 在 VS Code 中按 `F5` 启动扩展开发宿主
-2. 在新窗口中测试扩展功能
+### 构建扩展包
 
-## 故障排除
+```bash
+# 构建 .vsix 文件
+pnpm run package
 
-### 找不到命令
-如果找不到 MMS 相关命令，请确保：
-1. 扩展已正确编译
-2. 在扩展开发宿主中运行
-3. 使用完整的命令名称（如 "MMS: 分析图像"）
+# 发布到 Marketplace（需要先登录）
+pnpm run publish
+```
 
-### 编译错误
-如果遇到编译错误，请检查：
-1. Node.js 版本是否符合要求
-2. TypeScript 是否正确安装
-3. 所有依赖是否已安装
+## 配置
 
-## 贡献
+目前扩展使用默认配置，无需额外设置。图片服务地址为：`https://mms.img.susercontent.com/`
 
-欢迎提交 Issue 和 Pull Request 来改进这个扩展！
+## 问题反馈
+
+如果您遇到问题或有功能建议，请在 GitHub 上创建 Issue。
 
 ## 许可证
 
 MIT License
+
+## 更新日志
+
+### v0.0.2
+
+- 添加图片悬停预览功能
+- 支持多种文件类型
+- 优化正则表达式匹配
+- 添加错误处理
+
+### v0.0.1
+
+- 初始版本
+- 基本扩展结构
